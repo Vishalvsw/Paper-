@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Structure - AcademicPublish</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', 'Roboto Mono', monospace;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .description {
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .tree-container {
+            overflow: auto;
+            margin: 30px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .tree {
+            font-size: 14px;
+            line-height: 1.8;
+            min-width: 600px;
+        }
+
+        .tree ul {
+            list-style-type: none;
+            padding-left: 20px;
+            margin: 0;
+        }
+
+        .tree li {
+            position: relative;
+            padding-left: 20px;
+            margin: 4px 0;
+        }
+
+        .tree li:before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 0;
+            width: 12px;
+            height: 1px;
+            background: #ccc;
+        }
+
+        .tree li:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 1px;
+            background: #ccc;
+        }
+
+        .tree li:last-child:after {
+            height: 12px;
+        }
+
+        .folder, .file {
+            display: flex;
+            align-items: center;
+        }
+
+        .folder i {
+            color: #ffd43b;
+            margin-right: 8px;
+        }
+
+        .file i {
+            color: #74c0fc;
+            margin-right: 8px;
+        }
+
+        .file.php i {
+            color: #7478ae;
+        }
+
+        .file.html i {
+            color: #e44d26;
+        }
+
+        .file.css i {
+            color: #2965f1;
+        }
+
+        .file.js i {
+            color: #f0db4f;
+        }
+
+        .file.sql i {
+            color: #f29111;
+        }
+
+        .file.json i {
+            color: #a0a0a0;
+        }
+
+        .file.md i {
+            color: #6e5494;
+        }
+
+        .name {
+            color: var(--text);
+        }
+
+        .comment {
+            color: #6c757d;
+            font-style: italic;
+            margin-left: 10px;
+            font-size: 0.9em;
+        }
+
+        .tech-stack {
+            margin: 40px 0;
+        }
+
+        .tech-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .tech-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+        }
+
+        .tech-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .tech-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .tech-card p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .key-features {
+            margin: 40px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--success);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+        }
+
+        .feature-icon {
+            margin-right: 10px;
+            color: var(--success);
+        }
+
+        .db-schema {
+            margin: 40px 0;
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .schema-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .schema-table th, .schema-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schema-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+        }
+
+        .note {
+            background: #fff9e6;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--warning);
+            margin: 20px 0;
+        }
+
+        .note h3 {
+            color: var(--warning);
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .tree-container {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Journal Publication Website Project Structure</h1>
+            <p class="description">Complete file and folder structure for your journal publication platform with admin panel, user roles, and payment integration.</p>
+        </header>
+
+        <div class="tree-container">
+            <div class="tree">
+                <ul>
+                    <li>
+                        <div class="folder">
+                            <i class="fas fa-folder"></i>
+                            <span class="name">academic-publish</span>
+                            <span class="comment">/* Root directory */</span>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="file">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="name">index.php</span>
+                                    <span class="comment">/* Main entry point */</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="file">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="name">.htaccess</span>
+                                    <span class="comment">/* Apache configuration */</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="file">
+                                    <i class="fas fa-file-code"></i>
+                                    <span class="name">composer.json</span>
+                                    <span class="comment">/* PHP dependencies */</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="file">
+                                    <i class="fas fa-file-alt"></i>
+                                    <span class="name">README.md</span>
+                                    <span class="comment">/* Project documentation */</span>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">admin</span>
+                                    <span class="comment">/* Admin panel */</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">dashboard.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">users.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">journals.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">payments.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">settings.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">reports.php</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">includes</span>
+                                    <span class="comment">/* Core PHP classes and functions */</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">config.php</span>
+                                            <span class="comment">/* Database configuration */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">database.php</span>
+                                            <span class="comment">/* Database connection */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">auth.php</span>
+                                            <span class="comment">/* Authentication functions */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">functions.php</span>
+                                            <span class="comment">/* Helper functions */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">payment-processor.php</span>
+                                            <span class="comment">/* Payment integration */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">mailer.php</span>
+                                            <span class="comment">/* Email notifications */</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">assets</span>
+                                    <span class="comment">/* Static assets */</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="folder">
+                                            <i class="fas fa-folder"></i>
+                                            <span class="name">css</span>
+                                        </div>
+                                        <ul>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code css"></i>
+                                                    <span class="name">style.css</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code css"></i>
+                                                    <span class="name">admin.css</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code css"></i>
+                                                    <span class="name">responsive.css</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="folder">
+                                            <i class="fas fa-folder"></i>
+                                            <span class="name">js</span>
+                                        </div>
+                                        <ul>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code js"></i>
+                                                    <span class="name">main.js</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code js"></i>
+                                                    <span class="name">admin.js</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code js"></i>
+                                                    <span class="name">payment.js</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-code js"></i>
+                                                    <span class="name">validation.js</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="folder">
+                                            <i class="fas fa-folder"></i>
+                                            <span class="name">images</span>
+                                        </div>
+                                        <ul>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-image"></i>
+                                                    <span class="name">logo.png</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="file">
+                                                    <i class="fas fa-file-image"></i>
+                                                    <span class="name">favicon.ico</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="folder">
+                                                    <i class="fas fa-folder"></i>
+                                                    <span class="name">journals</span>
+                                                    <span class="comment">/* Journal cover images */</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="folder">
+                                                    <i class="fas fa-folder"></i>
+                                                    <span class="name">users</span>
+                                                    <span class="comment">/* User profile images */</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li>
+                                        <div class="folder">
+                                            <i class="fas fa-folder"></i>
+                                            <span class="name">uploads</span>
+                                            <span class="comment">/* User uploaded files */</span>
+                                        </div>
+                                        <ul>
+                                            <li>
+                                                <div class="folder">
+                                                    <i class="fas fa-folder"></i>
+                                                    <span class="name">journals</span>
+                                                    <span class="comment">/* PDF journal files */</span>
+                                                </div>
+                                            </li>
+                                            <li>
+                                                <div class="folder">
+                                                    <i class="fas fa-folder"></i>
+                                                    <span class="name">documents</span>
+                                                    <span class="comment">/* Supplementary materials */</span>
+                                                </div>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">pages</span>
+                                    <span class="comment">/* Main website pages */</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">home.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">journals.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">login.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">register.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">submit.php</span>
+                                            <span class="comment">/* Journal submission */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">pricing.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">contact.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">profile.php</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">payment</span>
+                                    <span class="comment">/* Payment processing */</span>
+                                </div>
+                                <ul>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">paypal.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">stripe.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">bank-transfer.php</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">success.php</span>
+                                            <span class="comment">/* Payment success page */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">cancel.php</span>
+                                            <span class="comment">/* Payment cancellation page */</span>
+                                        </div>
+                                    </li>
+                                    <li>
+                                        <div class="file">
+                                            <i class="fas fa-file-code php"></i>
+                                            <span class="name">webhooks.php</span>
+                                            <span class="comment">/* Payment notification handler */</span>
+                                        </div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="folder">
+                                    <i class="fas fa-folder"></i>
+                                    <span class="name">vendor</span>
+                                    <span class="comment">/* Composer dependencies */</span>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h2>Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-php"></i>
+                    </div>
+                    <h3>PHP</h3>
+                    <p>Server-side scripting for backend functionality</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>MySQL</h3>
+                    <p>Database management for users and journals</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <p>Structure and content of web pages</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-css3"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p>Styling and responsive design</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>Client-side interactivity and AJAX requests</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>Payment APIs</h3>
+                    <p>PayPal, Stripe, and bank transfer integration</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="key-features">
+            <h2>Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-users-cog"></i></span> User Role Management</h3>
+                    <p>Three distinct user roles: Admin, Publisher, and Verifier with different permissions</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-file-upload"></i></span> Journal Submission</h3>
+                    <p>User-friendly interface for authors to submit journals with file upload</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-check-double"></i></span> Review System</h3>
+                    <p>Multi-step verification process for journal quality control</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-money-bill-wave"></i></span> Payment Integration</h3>
+                    <p>Multiple payment options with secure processing</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-chart-line"></i></span> Revenue Tracking</h3>
+                    <p>Admin dashboard to monitor earnings and transactions</p>
+                </div>
+                <div class="feature-card">
+                    <h3><span class="feature-icon"><i class="fas fa-mobile-alt"></i></span> Responsive Design</h3>
+                    <p>Fully responsive layout for all device sizes</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="db-schema">
+            <h2>Database Schema</h2>
+            <p>The database will include the following tables:</p>
+            
+            <table class="schema-table">
+                <thead>
+                    <tr>
+                        <th>Table Name</th>
+                        <th>Description</th>
+                        <th>Key Fields</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>users</td>
+                        <td>Stores user account information</td>
+                        <td>id, username, email, password, role, created_at</td>
+                    </tr>
+                    <tr>
+                        <td>journals</td>
+                        <td>Contains journal submissions</td>
+                        <td>id, title, abstract, author_id, status, file_path</td>
+                    </tr>
+                    <tr>
+                        <td>payments</td>
+                        <td>Stores payment transactions</td>
+                        <td>id, user_id, journal_id, amount, status, transaction_id</td>
+                    </tr>
+                    <tr>
+                        <td>reviews</td>
+                        <td>Journal review records</td>
+                        <td>id, journal_id, reviewer_id, comments, decision</td>
+                    </tr>
+                    <tr>
+                        <td>categories</td>
+                        <td>Journal categories</td>
+                        <td>id, name, description</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="note">
+            <h3>Implementation Notes</h3>
+            <p>This project structure is designed for a PHP/MySQL based journal publication system. For a JavaScript-based stack (Node.js/React), the structure would be different with separate frontend and backend directories.</p>
+            <p>Key security considerations: implement proper input validation, use prepared statements for database queries, secure file uploads, and implement CSRF protection.</p>
+        </div>
+    </div>
+
+    <script>
+        // Simple JavaScript for interactive folder expansion
+        document.addEventListener('DOMContentLoaded', function() {
+            const folders = document.querySelectorAll('.folder');
+            
+            folders.forEach(folder => {
+                const header = folder.querySelector('.folder-header');
+                
+                header.addEventListener('click', function() {
+                    const fileList = folder.querySelector('ul');
+                    if (fileList) {
+                        fileList.style.display = fileList.style.display === 'none' ? 'block' : 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
